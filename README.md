@@ -1,6 +1,6 @@
 # clever-zstd
 
-A Zstandard (RFC 8878) decoder and encoder written in [Clever](../cleverlang), with no
+A Zstandard (RFC 8878) decoder and encoder written in [Clever](https://github.com/cleverlang/cleverlang), with no
 `unsafe`. It compiles to C with a libzstd-shaped C ABI (`clever header`) and to WebAssembly,
 by the LLVM route or Clever's verified direct emitter.
 
@@ -62,6 +62,21 @@ the legacy formats before v0.8.
 
 ## Build
 
+Install [CleverLang 0.2.3](https://github.com/cleverlang/cleverlang/releases/tag/v0.2.3).
+Run the following from the repository root with `clever` on PATH, or set
+`CLEVER_BIN` to its absolute path.
+
+```sh
+tools/dist.sh out/rebuild
+```
+
+This creates a C implementation, its header and a WebAssembly module in
+`out/rebuild/`. The [benchmark report](BENCHMARKS.md) and [raw logs](bench/results)
+describe the original measured build. Rebuilding with another compiler can
+change performance.
+
+To select individual outputs use the commands below.
+
 ```sh
 tools/clever.sh c zstd/zstd.clvr -o zstd.c            # C
 tools/clever.sh header zstd/zstd.clvr -o zstd_clever.h
@@ -109,3 +124,7 @@ fuzz iterations):
 
 Expected outputs never come from the code under test: they are the corpus inputs, the
 `zstd` CLI, libzstd, and models in `tests/`.
+
+## License
+
+[Apache 2.0 with LLVM Exceptions](LICENSE). See [NOTICE](NOTICE).
